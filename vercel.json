@@ -1,9 +1,28 @@
+
 {
-  "version": 2,
-  "buildCommand": "npm run build",
-  "installCommand": "npm install",
-  "outputDirectory": "frontend/dist/library-management/browser",
+  "services": {
+    "frontend": {
+      "root": "frontend/",
+      "framework": "angular"
+    },
+    "backend": {
+      "root": "./",
+      "entrypoint": "server.js",
+      "framework": "express"
+    }
+  },
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "backend"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "frontend"
+      }
+    }
   ]
 }
