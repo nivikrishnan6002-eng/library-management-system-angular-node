@@ -1,3 +1,4 @@
+
 {
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
@@ -21,11 +22,33 @@
             "styles": ["src/styles.css"]
           },
           "configurations": {
-            "production": { "optimization": true, "outputHashing": "all", "sourceMap": false }
+            "production": {
+              "optimization": true,
+              "outputHashing": "all",
+              "sourceMap": false
+            }
           },
           "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "proxyConfig": "proxy.conf.json"
+          },
+          "configurations": {
+            "production": {
+              "buildTarget": "library-management:build:production"
+            },
+            "development": {
+              "buildTarget": "library-management:build"
+            }
+          },
+          "defaultConfiguration": "development"
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "571d8533-26a7-4c38-b291-77adb5bda14e"
   }
 }
